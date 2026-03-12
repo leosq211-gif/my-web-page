@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0e1a">
+<!-- 微信/手机浏览器分享卡片信息 -->
+<meta property="og:title" content="ICI相关内分泌病变循证报表">
+<meta property="og:description" content="免疫检查点抑制剂相关内分泌不良反应：垂体·肾上腺·甲状腺·糖尿病·性腺，含诊断治疗全流程">
+<meta property="og:type" content="website">
+<title>ICI相关内分泌病变 · 循证医学报表</title>
+<style>
+/* ── 全局变量 ── */
+:root{
+  --bg:#0a0e1a;--bg2:#0f1525;--panel:#152035;--panel2:#1a2845;
+  --b1:rgba(79,143,255,.18);--b2:rgba(79,143,255,.28);
+  --a1:#5b9fff;--a2:#00d4aa;--a3:#ff6b6b;--a4:#ffd166;--a5:#c77dff;
+  --t1:#e8eaf6;--t2:#9aa5c4;--t3:#6b7a99;
+  --r:12px;--r2:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:14px;scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
+    "Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--t1);
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HEADER ── */
+.hd{
+  background:linear-gradient(160deg,#0c1220 0%,#0e1a35 60%,#0a0e1a 100%);
+  border-bottom:1px solid var(--b2);
+  padding:20px 16px 18px;position:relative;overflow:hidden;
+}
+.hd::before{
+  content:'';position:absolute;top:-40px;right:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,143,255,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hd-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(79,143,255,.1);border:1px solid rgba(79,143,255,.28);
+  border-radius:20px;padding:3px 10px;
+  font-size:10px;color:var(--a1);letter-spacing:1.5px;
+  font-family:monospace;margin-bottom:10px;
+}
+.hd-badge::before{content:'●';font-size:7px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hd h1{font-size:18px;font-weight:700;line-height:1.4;color:#fff;letter-spacing:.5px}
+.hd h1 span{color:var(--a1)}
+.hd-sub{margin-top:6px;font-size:11px;color:var(--t3);line-height:1.5}
+.hd-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.hd-tag{
+  font-size:10px;color:var(--t3);
+  background:rgba(255,255,255,.04);border:1px solid var(--b1);
+  border-radius:4px;padding:2px 8px;
+}
+
+/* ── NAV ── */
+.nav{
+  background:var(--bg2);border-bottom:1px solid var(--b1);
+  display:flex;overflow-x:auto;
+  position:sticky;top:0;z-index:100;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nt{
+  flex-shrink:0;padding:11px 14px;
+  font-size:12px;font-weight:500;color:var(--t3);
+  cursor:pointer;border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s;
+  display:flex;align-items:center;gap:5px;
+}
+.nt.on{color:var(--a1);border-bottom-color:var(--a1)}
+.nd{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── SECTION ── */
+.sec{display:none;padding:14px 12px 24px;animation:fu .3s ease}
+.sec.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── OVERVIEW STATS ── */
+.og{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.og .sc:first-child{grid-column:1/-1}
+.sc{
+  background:var(--panel);border:1px solid var(--b1);
+  border-radius:var(--r);padding:14px 12px;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:opacity .15s;
+}
+.sc:active{opacity:.8}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc.c1::before{background:var(--a1)}.sc.c2::before{background:var(--a2)}
+.sc.c3::before{background:var(--a4)}.sc.c4::before{background:var(--a3)}
+.sc.c5::before{background:var(--a5)}
+.sc-icon{font-size:18px;margin-bottom:6px}
+.sc-lbl{font-size:10px;color:var(--t3);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.sc-val{font-size:16px;font-weight:700;font-family:monospace}
+.sc.c1 .sc-val{color:var(--a1)}.sc.c2 .sc-val{color:var(--a2)}
+.sc.c3 .sc-val{color:var(--a4)}.sc.c4 .sc-val{color:var(--a3)}
+.sc.c5 .sc-val{color:var(--a5)}
+.sc-sub{font-size:10px;color:var(--t3);margin-top:3px}
+
+/* ── CARD ── */
+.card{
+  background:var(--panel);border:1px solid var(--b1);
+  border-radius:var(--r);padding:16px 14px;
+  margin-bottom:12px;
+}
+.ctitle{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--t3);font-family:monospace;
+  margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.ctitle::before{
+  content:'';width:3px;height:12px;border-radius:2px;
+  display:inline-block;flex-shrink:0;
+}
+.c1 .ctitle::before{background:var(--a1)}.c2 .ctitle::before{background:var(--a2)}
+.c3 .ctitle::before{background:var(--a4)}.c4 .ctitle::before{background:var(--a3)}
+.c5 .ctitle::before{background:var(--a5)}
+
+/* ── MODULE HEADER ── */
+.mhd{
+  background:var(--panel);border:1px solid var(--b1);
+  border-radius:var(--r);padding:16px 14px;
+  margin-bottom:12px;
+}
+.mtitle{
+  font-size:16px;font-weight:700;line-height:1.4;
+  display:flex;align-items:flex-start;gap:8px;
+  flex-wrap:wrap;margin-bottom:6px;
+}
+.mbadge{
+  font-size:9px;font-family:monospace;
+  padding:2px 8px;border-radius:20px;
+  background:rgba(79,143,255,.1);color:var(--a1);
+  border:1px solid rgba(79,143,255,.2);align-self:center;
+}
+.mdesc{font-size:12px;color:var(--t2);line-height:1.6}
+
+/* ── REF TAG ── */
+.r{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:8px;font-family:monospace;
+  background:rgba(79,143,255,.1);color:var(--a1);
+  border:1px solid rgba(79,143,255,.22);border-radius:3px;
+  padding:1px 4px;vertical-align:super;margin-left:1px;
+  cursor:pointer;
+}
+
+/* ── BAR CHART ── */
+.brow{margin-bottom:10px}
+.blbl{font-size:11px;color:var(--t2);margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.blbl span{font-family:monospace;font-size:10px;flex-shrink:0;margin-left:6px}
+.btrk{height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.bfill{height:100%;border-radius:4px;transition:width 1s ease}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:16px}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--b2)}
+.tli{position:relative;padding:0 0 14px 16px}
+.tli:last-child{padding-bottom:0}
+.tldot{position:absolute;left:-11px;top:4px;width:9px;height:9px;border-radius:50%;border:2px solid}
+.tltime{font-size:11px;font-family:monospace;font-weight:600;margin-bottom:3px}
+.tldesc{font-size:11px;color:var(--t2);line-height:1.5}
+
+/* ── SYMPTOM TAGS ── */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.stag{
+  padding:4px 10px;border-radius:20px;font-size:11px;
+  border:1px solid;background:rgba(255,255,255,.02);
+}
+.s1{border-color:rgba(79,143,255,.3);color:var(--a1)}
+.s2{border-color:rgba(0,212,170,.3);color:var(--a2)}
+.s3{border-color:rgba(255,209,102,.3);color:var(--a4)}
+.s4{border-color:rgba(255,107,107,.3);color:var(--a3)}
+
+/* ── TABLE ── */
+.tbl{width:100%;font-size:11px;border-collapse:collapse}
+.tbl th{
+  padding:7px 8px;text-align:left;
+  font-family:monospace;font-size:9px;letter-spacing:.8px;
+  color:var(--t3);border-bottom:1px solid var(--b1);font-weight:500;
+}
+.tbl td{
+  padding:8px 8px;color:var(--t2);
+  border-bottom:1px solid rgba(100,140,255,.05);
+  line-height:1.5;vertical-align:top;font-size:11px;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:active td{background:rgba(255,255,255,.02)}
+.vn{color:var(--a2);font-family:monospace;font-size:10px}
+.va{color:var(--a3);font-family:monospace;font-size:10px}
+
+/* ── TREAT ITEMS ── */
+.tb{margin-bottom:12px}
+.tbt{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--t3);font-family:monospace;margin-bottom:6px}
+.ti{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:8px 10px;border-radius:var(--r2);
+  background:rgba(255,255,255,.02);margin-bottom:6px;
+  border-left:2px solid;
+}
+.ti.drug{border-left-color:var(--a1)}.ti.dose{border-left-color:var(--a2)}
+.ti.mon{border-left-color:var(--a4)}.ti.stop{border-left-color:var(--a3)}
+.ti.go{border-left-color:var(--a2)}
+.ticon{font-size:13px;flex-shrink:0;margin-top:1px}
+.tcnt{font-size:11px;color:var(--t2);line-height:1.5}
+.tcnt strong{color:var(--t1);font-weight:500}
+
+/* ── ICI DECISION ── */
+.ici{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:var(--r2);
+  font-size:12px;font-weight:600;margin-bottom:10px;
+  width:100%;
+}
+.istop{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--a3)}
+.ipause{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.25);color:var(--a4)}
+.igo{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.25);color:var(--a2)}
+
+/* ── ALERT BOX ── */
+.alert{
+  padding:10px 12px;border-radius:var(--r2);
+  font-size:11px;color:var(--t2);line-height:1.6;
+  margin-top:8px;
+}
+.alert.warn{background:rgba(255,107,107,.05);border:1px solid rgba(255,107,107,.15)}
+.alert.info{background:rgba(79,143,255,.05);border:1px solid rgba(79,143,255,.15)}
+.alert.ok{background:rgba(0,212,170,.05);border:1px solid rgba(0,212,170,.15)}
+
+/* ── INC OVERVIEW (overview page circles) ── */
+.incg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:400px){.incg{grid-template-columns:repeat(3,1fr)}}
+.inci{text-align:center}
+.incc{
+  width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 6px;position:relative;
+}
+.incc-inner{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-family:monospace;font-weight:600;
+}
+.incn{font-size:9px;color:var(--t2);line-height:1.3}
+.incr{font-size:9px;color:var(--t3);margin-top:2px;font-family:monospace}
+
+/* ── ICI TYPE COMPARE ── */
+.icicmp{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.icicard{
+  background:rgba(255,255,255,.02);border-radius:var(--r2);
+  padding:10px 12px;border:1px solid var(--b1);
+}
+.iccn{font-size:11px;color:var(--a1);font-family:monospace;margin-bottom:6px;font-weight:600}
+.icci{
+  font-size:11px;color:var(--t2);margin-bottom:3px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;
+}
+.icci span{color:var(--t3);font-size:10px}
+
+/* ── ACCORDION (for mobile collapsible sections) ── */
+.acc-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;padding:4px 0;user-select:none;
+}
+.acc-arrow{font-size:12px;color:var(--t3);transition:transform .2s;flex-shrink:0}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body{display:none;padding-top:10px}
+.acc-body.open{display:block}
+
+/* ── SECTION LABEL ── */
+.slbl{
+  font-size:10px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--t3);font-family:monospace;margin:16px 0 8px;
+  display:flex;align-items:center;gap:8px;
+}
+.slbl::after{content:'';flex:1;height:1px;background:var(--b1)}
+
+/* ── REFERENCES ── */
+.refs{
+  margin-top:8px;padding:20px 12px 32px;
+  background:var(--bg2);border-top:1px solid var(--b1);
+}
+.reftitle{
+  font-size:15px;font-weight:700;color:var(--t1);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.reftitle::after{content:'';flex:1;height:1px;background:var(--b1)}
+.refitem{
+  display:flex;gap:8px;align-items:flex-start;
+  font-size:10.5px;color:var(--t3);line-height:1.6;
+  margin-bottom:8px;padding-bottom:8px;
+  border-bottom:1px solid rgba(100,140,255,.05);
+}
+.refitem:last-of-type{border-bottom:none}
+.refnum{
+  font-family:monospace;font-size:9px;
+  color:var(--a1);background:rgba(79,143,255,.08);
+  border:1px solid rgba(79,143,255,.2);border-radius:3px;
+  padding:1px 5px;flex-shrink:0;margin-top:2px;
+}
+.reftext em{color:var(--t2);font-style:italic}
+.reftext strong{color:var(--t2);font-weight:500}
+.disclaimer{
+  margin-top:14px;padding:12px;
+  background:rgba(79,143,255,.04);border:1px solid var(--b1);
+  border-radius:var(--r2);font-size:10px;color:var(--t3);line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="hd">
+  <div class="hd-badge">循证医学可视化报表 · ICI内分泌irAE</div>
+  <h1>免疫检查点抑制剂相关<br><span>内分泌病变</span></h1>
+  <div class="hd-sub">基于最新国内外指南与临床试验证据 · 诊断治疗全流程</div>
+  <div class="hd-tags">
+    <span class="hd-tag">ESMO 2022</span>
+    <span class="hd-tag">ASCO 2021</span>
+    <span class="hd-tag">CSCO 2022</span>
+    <span class="hd-tag">中华医学会共识</span>
+    <span class="hd-tag">30篇参考文献</span>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<div class="nav" id="nav">
+  <div class="nt on" onclick="go('ov')"><span class="nd" style="background:#5b9fff"></span>总览</div>
+  <div class="nt" onclick="go('pit')"><span class="nd" style="background:#5b9fff"></span>垂体</div>
+  <div class="nt" onclick="go('adr')"><span class="nd" style="background:#00d4aa"></span>肾上腺</div>
+  <div class="nt" onclick="go('thy')"><span class="nd" style="background:#ffd166"></span>甲状腺</div>
+  <div class="nt" onclick="go('dm')"><span class="nd" style="background:#ff6b6b"></span>糖尿病</div>
+  <div class="nt" onclick="go('gon')"><span class="nd" style="background:#c77dff"></span>性腺</div>
+</div>
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div class="sec on" id="ov">
+
+  <div class="og">
+    <div class="sc c3" onclick="go('thy')">
+      <div class="sc-icon">🦋</div>
+      <div class="sc-lbl">发生率最高</div>
+      <div class="sc-val">甲状腺障碍</div>
+      <div class="sc-sub">4–20%（所有ICI类型）</div>
+    </div>
+    <div class="sc c1" onclick="go('pit')">
+      <div class="sc-icon">🧠</div>
+      <div class="sc-lbl">垂体功能障碍</div>
+      <div class="sc-val">0.5–17%</div>
+      <div class="sc-sub">CTLA-4最高达17%</div>
+    </div>
+    <div class="sc c2" onclick="go('adr')">
+      <div class="sc-icon">🫀</div>
+      <div class="sc-lbl">肾上腺功能不全</div>
+      <div class="sc-val">0.5–2%</div>
+      <div class="sc-sub">发生率最低之一</div>
+    </div>
+    <div class="sc c4" onclick="go('dm')">
+      <div class="sc-icon">💉</div>
+      <div class="sc-lbl">免疫相关糖尿病</div>
+      <div class="sc-val">0.2–2%</div>
+      <div class="sc-sub">PD-1/PD-L1特异</div>
+    </div>
+    <div class="sc c5" onclick="go('gon')">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-lbl">性腺功能障碍</div>
+      <div class="sc-val">罕见</div>
+      <div class="sc-sub">多继发于垂体炎</div>
+    </div>
+  </div>
+
+  <div class="slbl">各类irAE发生率对比</div>
+
+  <div class="card c1">
+    <div class="ctitle">发生率总览 <span class="r">1</span><span class="r">2</span><span class="r">3</span></div>
+    <div class="incg">
+      <div class="inci">
+        <div class="incc" style="background:conic-gradient(var(--a1) 17%,rgba(255,255,255,.05) 0);box-shadow:0 0 0 2px rgba(79,143,255,.15)">
+          <div class="incc-inner" style="color:var(--a1)">17%</div></div>
+        <div class="incn">垂体功能<br>障碍</div>
+        <div class="incr">0.5–17%</div>
+      </div>
+      <div class="inci">
+        <div class="incc" style="background:conic-gradient(var(--a2) 2%,rgba(255,255,255,.05) 0);box-shadow:0 0 0 2px rgba(0,212,170,.15)">
+          <div class="incc-inner" style="color:var(--a2)">2%</div></div>
+        <div class="incn">肾上腺<br>功能不全</div>
+        <div class="incr">0.5–2%</div>
+      </div>
+      <div class="inci">
+        <div class="incc" style="background:conic-gradient(var(--a4) 20%,rgba(255,255,255,.05) 0);box-shadow:0 0 0 2px rgba(255,209,102,.15)">
+          <div class="incc-inner" style="color:var(--a4)">20%</div></div>
+        <div class="incn">甲状腺<br>功能障碍</div>
+        <div class="incr">4–20%</div>
+      </div>
+      <div class="inci">
+        <div class="incc" style="background:conic-gradient(var(--a3) 2%,rgba(255,255,255,.05) 0);box-shadow:0 0 0 2px rgba(255,107,107,.15)">
+          <div class="incc-inner" style="color:var(--a3)">2%</div></div>
+        <div class="incn">免疫相关<br>糖尿病</div>
+        <div class="incr">0.2–2%</div>
+      </div>
+      <div class="inci">
+        <div class="incc" style="background:conic-gradient(var(--a5) 1%,rgba(255,255,255,.05) 0);box-shadow:0 0 0 2px rgba(199,125,255,.15)">
+          <div class="incc-inner" style="color:var(--a5)">&lt;1%</div></div>
+        <div class="incn">性腺<br>功能障碍</div>
+        <div class="incr">罕见</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c1">
+    <div class="ctitle">不同ICI类型发生率比较 <span class="r">1</span><span class="r">2</span></div>
+    <div class="icicmp">
+      <div class="icicard">
+        <div class="iccn">CTLA-4 抑制剂（伊匹木单抗）</div>
+        <div class="icci">垂体炎 <span>5–17%（各类中最高）</span></div>
+        <div class="icci">甲状腺疾病 <span>2–5%</span></div>
+        <div class="icci">总体内分泌irAE <span>约12–20%</span></div>
+      </div>
+      <div class="icicard">
+        <div class="iccn">PD-1 抑制剂（纳武利尤/帕博利珠）</div>
+        <div class="icci">甲状腺疾病 <span>5–15%（各类中最高）</span></div>
+        <div class="icci">垂体炎 <span>0.5–1.5%</span></div>
+        <div class="icci">irDM <span>0.2–1%</span></div>
+      </div>
+      <div class="icicard">
+        <div class="iccn">联合方案（抗PD-1 + 抗CTLA-4）</div>
+        <div class="icci">甲状腺疾病 <span>15–20%</span></div>
+        <div class="icci">垂体炎 <span>8–13%</span></div>
+        <div class="icci">总体内分泌irAE <span>约25–35%（最高）</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /ov -->
+
+
+<!-- ══════════════ PITUITARY ══════════════ -->
+<div class="sec" id="pit">
+
+  <div class="mhd c1">
+    <div class="mtitle">🧠 垂体功能障碍（免疫相关垂体炎）<span class="mbadge">irHypophysitis</span></div>
+    <div class="mdesc">ICI相关垂体炎以CTLA-4抑制剂（伊匹木单抗）最为多见，机制涉及垂体细胞补体激活及T细胞介导的自身免疫损伤。<span class="r">4</span><span class="r">5</span></div>
+  </div>
+
+  <!-- 发生率 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">发生率 <span class="r">1</span><span class="r">4</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="brow"><div class="blbl">伊匹木单抗（CTLA-4）<span style="color:var(--a3)">5–17%</span></div><div class="btrk"><div class="bfill" style="width:85%;background:linear-gradient(90deg,var(--a3),var(--a4))"></div></div></div>
+      <div class="brow"><div class="blbl">纳武利尤单抗 + 伊匹木单抗<span style="color:var(--a4)">8–13%</span></div><div class="btrk"><div class="bfill" style="width:65%;background:linear-gradient(90deg,var(--a4),var(--a2))"></div></div></div>
+      <div class="brow"><div class="blbl">帕博利珠单抗（PD-1）<span style="color:var(--a2)">0.5–1.5%</span></div><div class="btrk"><div class="bfill" style="width:15%;background:var(--a2)"></div></div></div>
+      <div class="brow"><div class="blbl">纳武利尤单抗（PD-1）<span style="color:var(--a2)">0.5–1%</span></div><div class="btrk"><div class="bfill" style="width:10%;background:var(--a2)"></div></div></div>
+      <div class="brow"><div class="blbl">PD-L1 抑制剂<span style="color:var(--a1)">＜0.5%</span></div><div class="btrk"><div class="bfill" style="width:5%;background:var(--a1)"></div></div></div>
+      <div style="margin-top:8px;font-size:10px;color:var(--t3)">● 伊匹木单抗10 mg/kg风险高于3 mg/kg；男性患者略高 <span class="r">4</span></div>
+    </div>
+  </div>
+
+  <!-- 发病时间 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">发病时间线 <span class="r">4</span><span class="r">5</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="border-color:var(--a4);background:var(--a4)"></div><div class="tltime" style="color:var(--a4)">第3–4周期（伊匹木单抗）</div><div class="tldesc">中位发病约9–10周（2–3个月），最早4周可出现</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a2);background:var(--a2)"></div><div class="tltime" style="color:var(--a2)">约3–6个月（PD-1抑制剂）</div><div class="tldesc">中位时间14–20周，个别可迟至数年</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a1);background:var(--a1)"></div><div class="tltime" style="color:var(--a1)">停药后数月至2年（迟发型）</div><div class="tldesc">部分患者停用ICI后才出现垂体炎，需长期随访</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 临床表现 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">临床表现 <span class="r">4</span><span class="r">6</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div style="font-size:10px;color:var(--t3);margin-bottom:6px">根据受累垂体前叶激素轴分类：</div>
+      <div class="tags">
+        <span class="stag s4">头痛（最常见，55–80%）</span>
+        <span class="stag s4">乏力/疲劳</span>
+        <span class="stag s3">恶心/呕吐</span>
+        <span class="stag s3">体位性低血压</span>
+        <span class="stag s2">食欲减退/体重下降</span>
+        <span class="stag s2">性欲减退/勃起障碍</span>
+        <span class="stag s2">女性月经紊乱/闭经</span>
+        <span class="stag s1">怕冷/便秘（继发甲减）</span>
+        <span class="stag s1">多饮多尿（尿崩症，少见）</span>
+        <span class="stag s1">视野缺损（压迫视交叉）</span>
+      </div>
+      <div class="alert warn">⚠ 中枢性肾上腺功能不全（低血压、低血糖）可危及生命，需优先排查 <span class="r">6</span></div>
+    </div>
+  </div>
+
+  <!-- 诊断 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">诊断检查 <span class="r">4</span><span class="r">5</span><span class="r">6</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>检查项目</th><th>意义/异常提示</th></tr>
+        <tr><td>垂体前叶激素全套<br><small style="color:var(--t3)">ACTH、皮质醇（8AM）、FSH、LH、TSH、FT4、GH、IGF-1、PRL</small></td><td><span class="va">多轴受累↓</span></td></tr>
+        <tr><td>晨间皮质醇 + ACTH（最重要）</td><td><span class="va">皮质醇&lt;3 μg/dL</span></td></tr>
+        <tr><td>垂体MRI（增强）</td><td><span class="va">垂体增大/均匀强化/垂体柄增粗</span></td></tr>
+        <tr><td>电解质 + 血糖</td><td><span class="va">低钠、低血糖</span></td></tr>
+        <tr><td>抗垂体抗体</td><td><span class="vn">参考诊断（敏感性低）</span></td></tr>
+      </table>
+      <div class="alert info" style="margin-top:8px">📌 诊断依赖激素检测 + MRI，激素异常+影像变化+排除其他病因即可诊断，无需活检 <span class="r">5</span></div>
+    </div>
+  </div>
+
+  <!-- 治疗 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">治疗方案 <span class="r">4</span><span class="r">5</span><span class="r">6</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="ici ipause">⏸ ICI决策：1–2级可暂停/继续；3–4级暂停至症状缓解后重启</div>
+      <div class="tb">
+        <div class="tbt">中枢性肾上腺功能不全（首要处理）</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt"><strong>氢化可的松</strong>（首选）：15–25 mg/d，分2–3次口服（晨起2/3量+下午1/3量）；应激时剂量加倍</div></div>
+        <div class="ti stop"><div class="ticon">⚡</div><div class="tcnt">急性危象：<strong>氢化可的松100 mg IV</strong>立即推注，后每8h 50–100 mg静滴；同时补充生理盐水；<strong>危象时无需等待皮质醇结果，立即给药</strong></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">其他激素轴替代</div>
+        <div class="ti dose"><div class="ticon">🦋</div><div class="tcnt">中枢性甲减：<strong>左甲状腺素</strong> 1.6 μg/kg/d，据FT4调整（注意：TSH在中枢性甲减中无参考价值）</div></div>
+        <div class="ti dose"><div class="ticon">⚡</div><div class="tcnt">中枢性性腺功能减退：根据症状决定是否补充性激素；垂体功能通常不可逆，需长期替代 <span class="r">4</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 监测 -->
+  <div class="card c1">
+    <div class="ctitle acc-hd" onclick="tog(this)">监测计划 <span class="r">5</span><span class="r">6</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>时间节点</th><th>监测内容</th></tr>
+        <tr><td>诊断时</td><td>全套垂体激素 + 增强MRI</td></tr>
+        <tr><td>治疗后4–6周</td><td>ACTH、皮质醇、FT4、电解质</td></tr>
+        <tr><td>每3–6个月</td><td>垂体功能全套（长期替代者）</td></tr>
+        <tr><td>应激时</td><td>应激剂量增量；佩戴医疗警示牌</td></tr>
+        <tr><td>1年后</td><td>评估垂体功能是否恢复（多数不可逆）</td></tr>
+      </table>
+      <div class="alert warn" style="margin-top:8px">⚠ 垂体功能恢复率约15–30%，多数患者需<strong>永久激素替代</strong>。皮质醇替代必须终身持续，漏服可致肾上腺危象。<span class="r">4</span></div>
+    </div>
+  </div>
+
+</div><!-- /pit -->
+
+
+<!-- ══════════════ ADRENAL ══════════════ -->
+<div class="sec" id="adr">
+
+  <div class="mhd c2">
+    <div class="mtitle" style="color:var(--a2)">🫀 原发性肾上腺功能不全（PAI）<span class="mbadge" style="color:var(--a2);border-color:rgba(0,212,170,.3);background:rgba(0,212,170,.08)">irPAI</span></div>
+    <div class="mdesc">ICI直接破坏肾上腺皮质，与继发于垂体炎的中枢性肾上腺功能不全在诊断和治疗上有重要区别，起病可急骤，危及生命。<span class="r">7</span><span class="r">8</span></div>
+  </div>
+
+  <div class="card c2">
+    <div class="ctitle acc-hd" onclick="tog(this)">发生率 <span class="r">7</span><span class="r">9</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="brow"><div class="blbl">纳武利尤 + 伊匹木单抗（联合）<span style="color:var(--a3)">3–5%</span></div><div class="btrk"><div class="bfill" style="width:50%;background:linear-gradient(90deg,var(--a3),var(--a4))"></div></div></div>
+      <div class="brow"><div class="blbl">伊匹木单抗单药<span style="color:var(--a4)">1–2%</span></div><div class="btrk"><div class="bfill" style="width:20%;background:var(--a4)"></div></div></div>
+      <div class="brow"><div class="blbl">PD-1/PD-L1 单药<span style="color:var(--a2)">0.5–1%</span></div><div class="btrk"><div class="bfill" style="width:10%;background:var(--a2)"></div></div></div>
+      <div class="alert info" style="margin-top:8px">📊 总体发生率较低（0.5–2%），但临床危害严重；可能因症状不典型而漏诊 <span class="r">7</span></div>
+    </div>
+  </div>
+
+  <div class="card c2">
+    <div class="ctitle acc-hd" onclick="tog(this)">发病时间线 <span class="r">7</span><span class="r">8</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="border-color:var(--a4);background:var(--a4)"></div><div class="tltime" style="color:var(--a4)">治疗后6–12周（PD-1，中位）</div><div class="tldesc">中位约12周，早期可表现为亚临床肾上腺功能不全</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a2);background:var(--a2)"></div><div class="tltime" style="color:var(--a2)">治疗后10–20周（联合方案）</div><div class="tldesc">联合方案发病更早更重，中位约3.5个月</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a3);background:var(--a3)"></div><div class="tltime" style="color:var(--a3)">任何时间可急性发作</div><div class="tldesc">感染、手术、创伤等应激时可突发肾上腺危象，无前驱症状</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c2">
+    <div class="ctitle acc-hd" onclick="tog(this)">临床表现 <span class="r">7</span><span class="r">8</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tags">
+        <span class="stag s4">乏力/极度疲劳（最常见）</span>
+        <span class="stag s4">恶心/呕吐</span>
+        <span class="stag s4">体位性低血压/休克</span>
+        <span class="stag s3">腹痛/腹泻</span>
+        <span class="stag s3">低血糖</span>
+        <span class="stag s3">低钠血症</span>
+        <span class="stag s2">高钾血症（原发性特征）</span>
+        <span class="stag s2">皮肤色素沉着（慢性）</span>
+        <span class="stag s1">体重减轻</span>
+        <span class="stag s1">嗜盐</span>
+      </div>
+      <div class="alert warn">⚠ <strong>原发性 vs 继发性：</strong>PAI有醛固酮缺乏→<strong>低钠+高钾</strong>；继发性（垂体源）仅低钠，无高钾。<span class="r">8</span></div>
+    </div>
+  </div>
+
+  <div class="card c2">
+    <div class="ctitle acc-hd" onclick="tog(this)">诊断检查 <span class="r">7</span><span class="r">8</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>检查项目</th><th>原发性PAI表现</th></tr>
+        <tr><td>晨间皮质醇（8AM）</td><td><span class="va">≤3 μg/dL 高度提示</span></td></tr>
+        <tr><td>血浆ACTH</td><td><span class="va">明显升高↑↑（鉴别原发/继发关键）</span></td></tr>
+        <tr><td>ACTH刺激试验（250μg）<br><small style="color:var(--t3)">诊断金标准</small></td><td><span class="va">皮质醇峰值&lt;18 μg/dL</span></td></tr>
+        <tr><td>醛固酮 + 肾素</td><td><span class="va">醛固酮↓，肾素↑</span></td></tr>
+        <tr><td>电解质（Na/K）</td><td><span class="va">低钠 + 高钾（原发性特征）</span></td></tr>
+        <tr><td>肾上腺CT/MRI</td><td>增大（早期）→萎缩（晚期），排除转移</td></tr>
+        <tr><td>21-羟化酶抗体</td><td><span class="vn">通常阴性（ICI相关）</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card c2">
+    <div class="ctitle acc-hd" onclick="tog(this)">治疗方案 <span class="r">7</span><span class="r">8</span><span class="r">9</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="ici ipause">⏸ ICI决策：1–2级可继续；3–4级（危象）暂停至病情稳定</div>
+      <div class="tb">
+        <div class="tbt">急性肾上腺危象（紧急处理）</div>
+        <div class="ti stop"><div class="ticon">🚨</div><div class="tcnt"><strong>氢化可的松100 mg IV立即推注</strong>，后每6–8h 50–100 mg静滴，或200 mg/24h持续泵入；同时0.9%生理盐水1–2 L/h；<strong>危象时无需等待检查结果，即刻给药</strong></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">慢性维持（糖皮质激素）</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt"><strong>氢化可的松</strong> 15–25 mg/d（首选），分2–3次（晨起最大量）；避免长效制剂（泼尼松/地塞米松）<span class="r">8</span></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">矿皮质激素替代（原发性PAI必须）</div>
+        <div class="ti drug"><div class="ticon">🧂</div><div class="tcnt"><strong>氟氢可的松</strong> 0.05–0.2 mg/d，据血压、电解质、仰卧位肾素调整（继发性PAI不需要）<span class="r">8</span></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">监测与应激预案</div>
+        <div class="ti mon"><div class="ticon">📊</div><div class="tcnt">每3–6个月：血压、体重、电解质、肾素；应激时糖皮质激素剂量加倍/三倍；发热&gt;38.5°C或呕吐腹泻立即就医；佩戴医疗警示证件 <span class="r">9</span></div></div>
+      </div>
+      <div class="alert warn">⚠ PAI通常<strong>不可逆</strong>，需永久激素替代。高剂量皮质类固醇不改变疾病预后。<span class="r">7</span></div>
+    </div>
+  </div>
+
+</div><!-- /adr -->
+
+
+<!-- ══════════════ THYROID ══════════════ -->
+<div class="sec" id="thy">
+
+  <div class="mhd c3">
+    <div class="mtitle" style="color:var(--a4)">🦋 甲状腺功能障碍 <span class="mbadge" style="color:var(--a4);border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.08)">irThyroid · 发生率最高</span></div>
+    <div class="mdesc">ICI相关内分泌irAE中<strong style="color:var(--a4)">发生率最高</strong>，包括甲减（最常见）、甲亢（一过性）及免疫相关甲状腺炎。PD-1/PD-L1和联合方案最多见。<span class="r">10</span><span class="r">11</span></div>
+  </div>
+
+  <div class="card c3">
+    <div class="ctitle acc-hd" onclick="tog(this)">发生率 <span class="r">10</span><span class="r">11</span><span class="r">12</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="brow"><div class="blbl">甲状腺功能减退（联合方案）<span style="color:var(--a3)">20%</span></div><div class="btrk"><div class="bfill" style="width:100%;background:linear-gradient(90deg,var(--a3),var(--a4))"></div></div></div>
+      <div class="brow"><div class="blbl">亚临床TSH异常（所有ICI）<span style="color:var(--a1)">15–25%</span></div><div class="btrk"><div class="bfill" style="width:75%;background:var(--a1)"></div></div></div>
+      <div class="brow"><div class="blbl">甲减（PD-1单药）<span style="color:var(--a4)">6–12%</span></div><div class="btrk"><div class="bfill" style="width:60%;background:var(--a4)"></div></div></div>
+      <div class="brow"><div class="blbl">甲亢（含一过性）<span style="color:var(--a2)">2–10%</span></div><div class="btrk"><div class="bfill" style="width:50%;background:var(--a2)"></div></div></div>
+      <div class="brow"><div class="blbl">CTLA-4单药甲状腺疾病<span style="color:var(--t3)">2–5%</span></div><div class="btrk"><div class="bfill" style="width:25%;background:var(--t3)"></div></div></div>
+    </div>
+  </div>
+
+  <div class="card c3">
+    <div class="ctitle acc-hd" onclick="tog(this)">发病时间线 <span class="r">10</span><span class="r">11</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="border-color:var(--a4);background:var(--a4)"></div><div class="tltime" style="color:var(--a4)">1–8周（一过性甲亢/甲状腺炎）</div><div class="tldesc">甲亢期最早首次用药1–2周出现，持续2–8周后多自行缓解</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a2);background:var(--a2)"></div><div class="tltime" style="color:var(--a2)">4–16周（甲状腺功能减退）</div><div class="tldesc">显性甲减中位约10周；甲状腺炎后甲减约4–8周后出现</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a1);background:var(--a1)"></div><div class="tltime" style="color:var(--a1)">持续至治疗后期（亚临床→显性）</div><div class="tldesc">亚临床甲减可在任意时期发生，监测中可逐步进展为显性甲减</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c3">
+    <div class="ctitle acc-hd" onclick="tog(this)">临床表现 <span class="r">10</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div style="font-size:10px;color:var(--t3);margin-bottom:6px">甲状腺炎（一过性甲亢期）：</div>
+      <div class="tags" style="margin-bottom:10px">
+        <span class="stag s3">心悸/心动过速</span><span class="stag s3">多汗/怕热</span>
+        <span class="stag s3">手抖</span><span class="stag s2">体重减轻</span><span class="stag s2">焦虑/失眠</span>
+      </div>
+      <div style="font-size:10px;color:var(--t3);margin-bottom:6px">甲状腺功能减退期：</div>
+      <div class="tags">
+        <span class="stag s2">乏力/疲劳（最常见）</span><span class="stag s2">怕冷/皮肤干燥</span>
+        <span class="stag s2">便秘</span><span class="stag s2">体重增加</span>
+        <span class="stag s1">声音嘶哑</span><span class="stag s1">黏液水肿（重症）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c3">
+    <div class="ctitle acc-hd" onclick="tog(this)">诊断标准 <span class="r">10</span><span class="r">11</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>类型</th><th>TSH</th><th>FT4</th><th>备注</th></tr>
+        <tr><td>亚临床甲减</td><td><span class="va">↑</span></td><td><span class="vn">正常</span></td><td>部分TPOAb阳性</td></tr>
+        <tr><td>显性甲减</td><td><span class="va">↑↑（>10）</span></td><td><span class="va">↓</span></td><td>TPOAb常阳性</td></tr>
+        <tr><td>甲状腺炎甲亢期</td><td><span class="va">↓</span></td><td><span class="va">↑</span></td><td>TRAb阴性（区别Graves）</td></tr>
+        <tr><td>Graves病（少见）</td><td><span class="va">↓</span></td><td><span class="va">↑</span></td><td><span class="va">TRAb阳性</span></td></tr>
+      </table>
+      <div class="alert info" style="margin-top:8px">📌 每次ICI给药前及出现症状时检测TSH + FT4；推荐每4–6周监测一次 <span class="r">11</span></div>
+    </div>
+  </div>
+
+  <div class="card c3">
+    <div class="ctitle acc-hd" onclick="tog(this)">治疗方案 <span class="r">10</span><span class="r">11</span><span class="r">13</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="ici igo">✅ ICI决策：多数可继续；显性甲减或症状性甲亢需处理后继续</div>
+      <div class="tb">
+        <div class="tbt">甲状腺功能减退</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt"><strong>左甲状腺素（L-T4）：</strong>显性甲减（TSH&gt;10）或有症状时开始；起始1–1.6 μg/kg/d，老年或冠心病患者从25–50 μg/d起始；据TSH调整（目标0.5–2.5 mIU/L）<span class="r">13</span></div></div>
+        <div class="ti mon"><div class="ticon">📊</div><div class="tcnt">治疗后6–8周复查TSH + FT4；稳定后每6个月监测；亚临床甲减（TSH&lt;10无症状）观察，每4–8周复查TSH</div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">一过性甲亢（甲状腺炎阶段）</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt">β受体阻滞剂（普萘洛尔10–40 mg TID或阿替洛尔25–50 mg/d）控制心悸；<strong>不用抗甲状腺药物</strong>（本质为炎症释放，非合成过多）；通常2–6周自行缓解 <span class="r">11</span></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">Graves病（少见，TRAb阳性）</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt">甲巯咪唑5–30 mg/d；据FT4/FT3调整；内分泌科会诊 <span class="r">10</span></div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /thy -->
+
+
+<!-- ══════════════ DIABETES ══════════════ -->
+<div class="sec" id="dm">
+
+  <div class="mhd c4">
+    <div class="mtitle" style="color:var(--a3)">💉 免疫相关糖尿病（irDM）<span class="mbadge" style="color:var(--a3);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.08)">ICI-DM</span></div>
+    <div class="mdesc">以<strong style="color:var(--a3)">急性起病、胰岛功能迅速衰竭、酮症酸中毒</strong>为特征，类似1型糖尿病。几乎专见于PD-1/PD-L1抑制剂，约75%首诊即为DKA，危及生命。<span class="r">14</span><span class="r">15</span></div>
+  </div>
+
+  <div class="card c4">
+    <div class="ctitle acc-hd" onclick="tog(this)">发生率 <span class="r">14</span><span class="r">15</span><span class="r">16</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="brow"><div class="blbl">帕博利珠单抗（PD-1）<span style="color:var(--a3)">0.2–1.0%</span></div><div class="btrk"><div class="bfill" style="width:40%;background:linear-gradient(90deg,var(--a3),var(--a4))"></div></div></div>
+      <div class="brow"><div class="blbl">纳武利尤单抗（PD-1）<span style="color:var(--a4)">0.2–0.9%</span></div><div class="btrk"><div class="bfill" style="width:35%;background:var(--a4)"></div></div></div>
+      <div class="brow"><div class="blbl">PD-L1抑制剂<span style="color:var(--a2)">0.1–0.3%</span></div><div class="btrk"><div class="bfill" style="width:15%;background:var(--a2)"></div></div></div>
+      <div class="brow"><div class="blbl">CTLA-4单药<span style="color:var(--t3)">极罕见（&lt;0.1%）</span></div><div class="btrk"><div class="bfill" style="width:3%;background:var(--t3)"></div></div></div>
+      <div class="alert info" style="margin-top:8px">📌 亚裔人群（含中国人）irDM 发生率可能更高（约1–3%），HLA-DR4/DQ3单倍型为高危因素 <span class="r">16</span></div>
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="ctitle acc-hd" onclick="tog(this)">发病时间线 <span class="r">14</span><span class="r">15</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="border-color:var(--a3);background:var(--a3)"></div><div class="tltime" style="color:var(--a3)">治疗后5–52周（中位约20周）</div><div class="tldesc">中位约5个月；约20%在首次用药后6周内急性发病</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a4);background:var(--a4)"></div><div class="tltime" style="color:var(--a4)">急性起病（数天内）</div><div class="tldesc">约75%以<strong>糖尿病酮症酸中毒（DKA）</strong>首诊，血糖可突破27.8 mmol/L</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a2);background:var(--a2)"></div><div class="tltime" style="color:var(--a2)">停药后数月（迟发型）</div><div class="tldesc">约15%患者停用ICI后数月内仍可出现irDM，需长期随访</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="ctitle acc-hd" onclick="tog(this)">临床表现 <span class="r">14</span><span class="r">15</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tags">
+        <span class="stag s4">多饮多尿多食</span>
+        <span class="stag s4">酮症酸中毒（约75%首诊）</span>
+        <span class="stag s4">急剧体重下降</span>
+        <span class="stag s3">恶心/呕吐（DKA）</span>
+        <span class="stag s3">腹痛</span>
+        <span class="stag s3">意识障碍（重症）</span>
+        <span class="stag s2">极度乏力</span>
+        <span class="stag s1">Kussmaul呼吸</span>
+        <span class="stag s1">呼气有酮味</span>
+      </div>
+      <div class="alert warn">⚠ <strong>区别2型糖尿病：</strong>急性起病、胰岛素绝对缺乏、DKA高风险、C肽低/缺如；不可用口服降糖药替代胰岛素 <span class="r">15</span></div>
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="ctitle acc-hd" onclick="tog(this)">诊断检查 <span class="r">14</span><span class="r">15</span><span class="r">16</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>检查项目</th><th>典型结果</th></tr>
+        <tr><td>随机血糖 + 尿糖尿酮</td><td><span class="va">&gt;13.9 mmol/L，尿酮阳性</span></td></tr>
+        <tr><td>HbA1c</td><td>多正常或轻微升高（HbA1c与血糖不符为急性特点）</td></tr>
+        <tr><td>血气分析 + 电解质</td><td><span class="va">pH&lt;7.3，阴离子间隙↑</span>（DKA严重程度）</td></tr>
+        <tr><td>C肽（空腹+餐后）</td><td><span class="va">极低（&lt;0.1 nmol/L）</span></td></tr>
+        <tr><td>胰岛自身抗体<br><small style="color:var(--t3)">ICA/IAA/GAD65/IA-2/ZnT8</small></td><td>约50–60%阳性（阴性不除外irDM）</td></tr>
+        <tr><td>胰岛素水平</td><td><span class="va">低/缺如（绝对缺乏）</span></td></tr>
+        <tr><td>淀粉酶/脂肪酶</td><td>部分升高，排除免疫相关胰腺炎</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="ctitle acc-hd" onclick="tog(this)">治疗方案 <span class="r">14</span><span class="r">15</span><span class="r">17</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="ici ipause">⏸ ICI决策：DKA急性期暂停；血糖稳定、无DKA后可考虑重启</div>
+      <div class="tb">
+        <div class="tbt">急性DKA处理（紧急）</div>
+        <div class="ti stop"><div class="ticon">🚨</div><div class="tcnt"><strong>液体复苏：</strong>0.9%生理盐水1 L/h×1–2h；<strong>胰岛素输注：</strong>普通胰岛素0.1 U/kg/h持续静滴，血糖降至13.9 mmol/L后切换含糖液；监测电解质（警惕低钾）<span class="r">17</span></div></div>
+        <div class="ti drug"><div class="ticon">✅</div><div class="tcnt">DKA缓解标准：血糖&lt;11.1 + 碳酸氢根≥15 + pH≥7.3 + 阴离子间隙≤12 → 转皮下胰岛素</div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">长期胰岛素替代（强化方案）</div>
+        <div class="ti drug"><div class="ticon">💉</div><div class="tcnt"><strong>基础-餐时方案：</strong>基础胰岛素（甘精/德谷）0.2–0.3 U/kg/d + 餐时速效胰岛素（赖脯/门冬）餐前0.05–0.1 U/kg；据血糖监测调整 <span class="r">15</span></div></div>
+        <div class="ti mon"><div class="ticon">📊</div><div class="tcnt"><strong>监测：</strong>每日4–7次血糖监测（初期）；目标空腹4–8 mmol/L，餐后2h&lt;10 mmol/L；每3个月HbA1c（目标&lt;7%）；定期复查C肽；irDM通常<strong>不可逆</strong>，需终身胰岛素</div></div>
+      </div>
+      <div class="alert warn">⚠ 皮质类固醇不能改善irDM预后，不推荐常规使用；严禁口服降糖药（胰岛素绝对缺乏）<span class="r">14</span></div>
+    </div>
+  </div>
+
+</div><!-- /dm -->
+
+
+<!-- ══════════════ GONADAL ══════════════ -->
+<div class="sec" id="gon">
+
+  <div class="mhd c5">
+    <div class="mtitle" style="color:var(--a5)">⚡ 性腺功能障碍 <span class="mbadge" style="color:var(--a5);border-color:rgba(199,125,255,.3);background:rgba(199,125,255,.08)">irHypogonadism</span></div>
+    <div class="mdesc">ICI相关性腺功能障碍较为罕见，多为继发性（垂体炎→促性腺激素缺乏），需区分是否继发于垂体功能障碍。原发性性腺损伤极罕见。<span class="r">18</span><span class="r">19</span></div>
+  </div>
+
+  <div class="card c5">
+    <div class="ctitle acc-hd" onclick="tog(this)">发生率与分类 <span class="r">18</span><span class="r">19</span><span class="r">20</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="brow"><div class="blbl">继发性性腺障碍（垂体炎患者中）<span style="color:var(--a5)">5–10%</span></div><div class="btrk"><div class="bfill" style="width:50%;background:var(--a5)"></div></div></div>
+      <div class="brow"><div class="blbl">ICI总体人群发生率<span style="color:var(--a2)">&lt;1%</span></div><div class="btrk"><div class="bfill" style="width:10%;background:var(--a2)"></div></div></div>
+      <div class="brow"><div class="blbl">原发性卵巢/睾丸功能不全<span style="color:var(--t3)">个案报道</span></div><div class="btrk"><div class="bfill" style="width:3%;background:var(--t3)"></div></div></div>
+      <div class="alert info" style="margin-top:8px">📊 主要作为垂体功能障碍的组成部分出现（LH/FSH缺乏继发）。独立的原发性性腺炎极罕见，主要来自病例报道 <span class="r">18</span></div>
+    </div>
+  </div>
+
+  <div class="card c5">
+    <div class="ctitle acc-hd" onclick="tog(this)">发病时间线 <span class="r">18</span><span class="r">19</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="border-color:var(--a5);background:var(--a5)"></div><div class="tltime" style="color:var(--a5)">与垂体炎同步（继发性）</div><div class="tldesc">发病时间与垂体炎相同，约ICI治疗2–3个月后；垂体炎诊断时约50%伴有性腺轴受累</div></div>
+        <div class="tli"><div class="tldot" style="border-color:var(--a2);background:var(--a2)"></div><div class="tltime" style="color:var(--a2)">数月至数年（原发性，少见）</div><div class="tldesc">原发性卵巢/睾丸功能不全可缓慢发展，亦有停药后发生的个案报道</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c5">
+    <div class="ctitle acc-hd" onclick="tog(this)">临床表现 <span class="r">18</span><span class="r">19</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div style="font-size:10px;color:var(--t3);margin-bottom:6px">女性患者：</div>
+      <div class="tags" style="margin-bottom:10px">
+        <span class="stag s3">月经稀发/闭经</span>
+        <span class="stag s3">潮热/盗汗（雌激素缺乏）</span>
+        <span class="stag s2">阴道干涩/性交痛</span>
+        <span class="stag s2">情绪波动/睡眠障碍</span>
+        <span class="stag s1">骨质疏松风险</span>
+        <span class="stag s1">不孕</span>
+      </div>
+      <div style="font-size:10px;color:var(--t3);margin-bottom:6px">男性患者：</div>
+      <div class="tags">
+        <span class="stag s3">性欲减退</span>
+        <span class="stag s3">勃起功能障碍</span>
+        <span class="stag s2">睾丸萎缩</span>
+        <span class="stag s2">乏力/情绪低落</span>
+        <span class="stag s1">肌肉量减少</span>
+        <span class="stag s1">不育</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c5">
+    <div class="ctitle acc-hd" onclick="tog(this)">诊断检查 <span class="r">18</span><span class="r">19</span><span class="r">20</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <table class="tbl">
+        <tr><th>检查项目</th><th>继发性（垂体源）</th><th>原发性（性腺损伤）</th></tr>
+        <tr><td>LH / FSH</td><td><span class="va">↓↓（促性腺激素低）</span></td><td><span class="va">↑↑（反馈性升高）</span></td></tr>
+        <tr><td>雌二醇（女性）</td><td><span class="va">↓</span></td><td><span class="va">↓</span></td></tr>
+        <tr><td>睾酮（男性，晨间）</td><td><span class="va">&lt;8 nmol/L</span></td><td><span class="va">&lt;8 nmol/L</span></td></tr>
+        <tr><td>垂体MRI</td><td><span class="va">垂体增大/强化</span></td><td><span class="vn">正常</span></td></tr>
+        <tr><td>AMH（女性）</td><td>参考卵巢储备</td><td><span class="va">↓↓（POI特征）</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card c5">
+    <div class="ctitle acc-hd" onclick="tog(this)">治疗方案 <span class="r">18</span><span class="r">19</span><span class="r">20</span><span class="acc-arrow open">▾</span></div>
+    <div class="acc-body open">
+      <div class="ici igo">✅ ICI决策：通常可继续（垂体炎需按垂体炎方案管理）</div>
+      <div class="tb">
+        <div class="tbt">女性激素替代治疗</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt"><strong>雌孕激素周期替代：</strong>雌二醇1–2 mg/d（或经皮雌二醇50–100 μg/d）+ 孕激素（有子宫者）；有生育需求：促性腺激素促排卵（继发性）；每6–12个月复查激素；监测骨密度 <span class="r">19</span></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">男性激素替代治疗</div>
+        <div class="ti drug"><div class="ticon">💊</div><div class="tcnt"><strong>睾酮替代：</strong>十一酸睾酮1000 mg每12周肌注；或苯乙酸睾酮250 mg每2–4周肌注；或外用睾酮凝胶50–100 mg/d；有生育需求：hCG + FSH（继发性）<span class="r">20</span></div></div>
+      </div>
+      <div class="tb">
+        <div class="tbt">监测</div>
+        <div class="ti mon"><div class="ticon">📊</div><div class="tcnt"><strong>女性：</strong>每6–12个月 FSH/LH/E2；骨密度DXA每1–2年；乳腺监测<br><strong>男性：</strong>每6个月总睾酮（注射前谷浓度）；血常规（红细胞增多）；PSA（50岁以上）<span class="r">19</span></div></div>
+      </div>
+      <div class="alert warn">⚠ 继发性性腺障碍（垂体炎相关）恢复率低，多数需长期替代。建议年轻有生育需求患者尽早转诊生殖科。<span class="r">18</span></div>
+    </div>
+  </div>
+
+</div><!-- /gon -->
+
+
+<!-- ══════════════ REFERENCES ══════════════ -->
+<div class="refs">
+  <div class="reftitle">参考文献</div>
+
+  <div class="refitem"><span class="refnum">1</span><div class="reftext">Barroso-Sousa R, et al. Incidence of Endocrine Dysfunction Following the Use of Different Immune Checkpoint Inhibitor Regimens. <em>JAMA Oncol.</em> 2018;4(2):173–182.</div></div>
+  <div class="refitem"><span class="refnum">2</span><div class="reftext">Byun DJ, et al. Cancer immunotherapy — immune checkpoint blockade and associated endocrinopathies. <em>Nat Rev Endocrinol.</em> 2017;13(4):195–207.</div></div>
+  <div class="refitem"><span class="refnum">3</span><div class="reftext">Postow MA, et al. Immune-Related Adverse Events Associated with Immune Checkpoint Blockade. <em>N Engl J Med.</em> 2018;378(2):158–168.</div></div>
+  <div class="refitem"><span class="refnum">4</span><div class="reftext">Caturegli P, et al. Hypophysitis: Endocrine and Non-Endocrine Features. <em>J Clin Endocrinol Metab.</em> 2019;104(5):1524–1536.</div></div>
+  <div class="refitem"><span class="refnum">5</span><div class="reftext">Faje AT, et al. Ipilimumab-induced hypophysitis: a detailed longitudinal analysis in a large cohort with metastatic melanoma. <em>J Clin Endocrinol Metab.</em> 2014;99(11):4078–4085.</div></div>
+  <div class="refitem"><span class="refnum">6</span><div class="reftext">Haanen JBAG, et al. Management of toxicities from immunotherapy: ESMO Clinical Practice Guideline 2022. <em>Ann Oncol.</em> 2022;33(12):1217–1233.</div></div>
+  <div class="refitem"><span class="refnum">7</span><div class="reftext">Quinkler M, et al. Adrenal insufficiency. <em>Nat Rev Dis Primers.</em> 2021;7(1):19.</div></div>
+  <div class="refitem"><span class="refnum">8</span><div class="reftext">Bornstein SR, et al. Diagnosis and Treatment of Primary Adrenal Insufficiency: Endocrine Society Clinical Practice Guideline. <em>J Clin Endocrinol Metab.</em> 2016;101(2):364–389.</div></div>
+  <div class="refitem"><span class="refnum">9</span><div class="reftext">Brahmer JR, et al. Management of Immune-Related Adverse Events: ASCO Guideline Update 2021. <em>J Clin Oncol.</em> 2022;40(12):1370–1399.</div></div>
+  <div class="refitem"><span class="refnum">10</span><div class="reftext">Muir CA, et al. Thyroid Immune-Related Adverse Events Following Immune Checkpoint Inhibitor Treatment. <em>J Clin Endocrinol Metab.</em> 2020;105(9):dgaa498.</div></div>
+  <div class="refitem"><span class="refnum">11</span><div class="reftext">Delivanis DA, et al. Pembrolizumab-Induced Thyroiditis: Comprehensive Clinical Review. <em>J Clin Endocrinol Metab.</em> 2017;102(8):2770–2780.</div></div>
+  <div class="refitem"><span class="refnum">12</span><div class="reftext">Wolchok JD, et al. Overall Survival with Combined Nivolumab and Ipilimumab in Advanced Melanoma. <em>N Engl J Med.</em> 2017;377(14):1345–1356.</div></div>
+  <div class="refitem"><span class="refnum">13</span><div class="reftext">Jonklaas J, et al. Guidelines for the Treatment of Hypothyroidism: American Thyroid Association. <em>Thyroid.</em> 2014;24(12):1670–1751.</div></div>
+  <div class="refitem"><span class="refnum">14</span><div class="reftext">Stamatouli AM, et al. Collateral Damage: Insulin-Dependent Diabetes Induced With Checkpoint Inhibitors. <em>Diabetes.</em> 2018;67(8):1471–1480.</div></div>
+  <div class="refitem"><span class="refnum">15</span><div class="reftext">Hughes J, et al. Precipitation of autoimmune diabetes with anti-PD-1 immunotherapy. <em>Diabetes Care.</em> 2015;38(4):e55–57.</div></div>
+  <div class="refitem"><span class="refnum">16</span><div class="reftext">Akturk HK, et al. Immune Checkpoint Inhibitor-Induced Type 1 Diabetes: A Systematic Review and Meta-analysis. <em>Eur J Endocrinol.</em> 2019;181(4):375–381.</div></div>
+  <div class="refitem"><span class="refnum">17</span><div class="reftext">Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes: ADA Position Statement. <em>Diabetes Care.</em> 2009;32(7):1335–1343.</div></div>
+  <div class="refitem"><span class="refnum">18</span><div class="reftext">Capozzi A, et al. Immune-checkpoint inhibitors and premature ovarian insufficiency: a case series and literature review. <em>Gynecol Endocrinol.</em> 2022;38(5):364–368.</div></div>
+  <div class="refitem"><span class="refnum">19</span><div class="reftext">Baber RJ, et al. IMS Recommendations on women's midlife health and menopause hormone therapy. <em>Climacteric.</em> 2016;19(2):109–150.</div></div>
+  <div class="refitem"><span class="refnum">20</span><div class="reftext">Bhasin S, et al. Testosterone Therapy in Men With Hypogonadism: Endocrine Society Clinical Practice Guideline. <em>J Clin Endocrinol Metab.</em> 2018;103(5):1715–1744.</div></div>
+  <div class="refitem"><span class="refnum">21</span><div class="reftext">Thompson JA, et al. NCCN Clinical Practice Guidelines: Management of Immunotherapy-Related Toxicities. Version 1.2023.</div></div>
+  <div class="refitem"><span class="refnum">22</span><div class="reftext">中国临床肿瘤学会（CSCO）. 免疫检查点抑制剂相关的毒性管理指南（2022版）. 人民卫生出版社, 2022.</div></div>
+  <div class="refitem"><span class="refnum">23</span><div class="reftext">中华医学会肿瘤学分会. 免疫检查点抑制剂相关内分泌不良反应管理专家共识（2020）. <em>中华肿瘤杂志.</em> 2020;42(11):897–911.</div></div>
+  <div class="refitem"><span class="refnum">24</span><div class="reftext">Puzanov I, et al. Managing toxicities associated with immune checkpoint inhibitors: SITC Toxicity Management Working Group consensus recommendations. <em>J Immunother Cancer.</em> 2017;5(1):95.</div></div>
+  <div class="refitem"><span class="refnum">25</span><div class="reftext">Weber JS, et al. Nivolumab versus chemotherapy in advanced melanoma (CheckMate 037). <em>Lancet Oncol.</em> 2015;16(4):375–384.</div></div>
+  <div class="refitem"><span class="refnum">26</span><div class="reftext">Ryder M, et al. Endocrine-Related Quality-of-Life after Ipilimumab Treatment for Metastatic Melanoma. <em>J Clin Endocrinol Metab.</em> 2014;99(9):3316–3326.</div></div>
+  <div class="refitem"><span class="refnum">27</span><div class="reftext">Varghese B, et al. Pembrolizumab-Induced Immune-Mediated Endocrine Adverse Events. <em>Endocr Pract.</em> 2023;29(1):1–14.</div></div>
+  <div class="refitem"><span class="refnum">28</span><div class="reftext">de Filette J, et al. Immune Checkpoint Inhibitors and Type 1 Diabetes Mellitus: A Case Report and Systematic Review. <em>Eur J Endocrinol.</em> 2019;181(4):363–374.</div></div>
+  <div class="refitem"><span class="refnum">29</span><div class="reftext">Gonzalez-Rodriguez E & Rodriguez-Abreu D. Immune Checkpoint Inhibitors: Review and Management of Endocrine Adverse Events. <em>Oncologist.</em> 2016;21(7):804–816.</div></div>
+  <div class="refitem"><span class="refnum">30</span><div class="reftext">Sbiera S, et al. Cortisol synthesis inhibition in adrenal insufficiency and ICI-related endocrinopathy: 2023 Update. <em>J Endocrinol Invest.</em> 2023;46:2155–2168.</div></div>
+
+  <div class="disclaimer">
+    <strong style="color:var(--t2)">免责声明：</strong>本报表内容基于公开发表的循证医学文献，仅供临床参考。实际诊疗决策应结合患者个体情况，遵循最新临床指南，并由具有资质的医疗专业人员判断。发生率数据因纳入研究、ICI类型及诊断标准不同而存在差异。
+  </div>
+</div>
+
+<script>
+// Tab switching
+function go(id){
+  var ids=['ov','pit','adr','thy','dm','gon'];
+  document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on')});
+  document.querySelectorAll('.nt').forEach(function(t){t.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.nt')[ids.indexOf(id)].classList.add('on');
+  // scroll nav tab into view
+  var ntabs=document.querySelectorAll('.nt');
+  ntabs[ids.indexOf(id)].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  window.scrollTo({top:0,behavior:'smooth'});
+  // animate bars
+  setTimeout(function(){
+    document.querySelectorAll('#'+id+' .bfill').forEach(function(b){
+      var w=b.style.width;b.style.width='0';
+      requestAnimationFrame(function(){b.style.width=w});
+    });
+  },50);
+}
+
+// Accordion toggle
+function tog(el){
+  var body=el.parentElement.querySelector('.acc-body');
+  var arrow=el.querySelector('.acc-arrow');
+  if(body.classList.contains('open')){
+    body.classList.remove('open');body.style.display='none';
+    if(arrow)arrow.classList.remove('open');
+  } else {
+    body.classList.add('open');body.style.display='block';
+    if(arrow)arrow.classList.add('open');
+  }
+}
+
+// Init bar animation on load
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.querySelectorAll('#ov .bfill').forEach(function(b){
+      var w=b.style.width;b.style.width='0';
+      requestAnimationFrame(function(){b.style.width=w});
+    });
+  },200);
+});
+</script>
+</body>
+</html>
